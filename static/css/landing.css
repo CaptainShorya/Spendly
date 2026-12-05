@@ -78,6 +78,10 @@
 
 .lp-btn {
     display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    line-height: 1.6;
     padding: 1.05rem 2.5rem;
     background: var(--ink);
     color: #fff;
@@ -193,8 +197,112 @@
 .lp-bar.is-travel { background: #4a86d6; }
 .lp-bar.is-bills  { background: #7f73d1; }
 
+/* ------------------------------------------------------------------ */
+/* Landing — Video modal                                               */
+/* ------------------------------------------------------------------ */
+
+.lp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(15, 15, 15, 0.75);
+    animation: lp-fade-in 0.2s ease;
+}
+
+.lp-modal[hidden] { display: none; }
+
+.lp-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+}
+
+.lp-modal-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.lp-modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.lp-modal-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+}
+
+.lp-modal-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #6fc39b;
+    font-size: 1.4rem;
+    padding-left: 0.2rem;
+}
+
+.lp-modal-empty-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.lp-modal-empty-text {
+    max-width: 380px;
+    font-size: 1rem;
+    color: var(--ink-faint);
+}
+
+.lp-modal-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.lp-modal-close:hover { transform: scale(1.08); }
+
+@keyframes lp-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
+    .lp-modal { padding: 1rem; }
     .lp-hero { padding: 3.5rem 1.25rem 4rem; }
     .lp-badge { font-size: 0.9rem; margin-bottom: 2rem; }
     .lp-subtitle { font-size: 1.15rem; margin-bottom: 2.5rem; }
