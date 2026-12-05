@@ -1,0 +1,207 @@
+/* ------------------------------------------------------------------ */
+/* Landing — Hero section                                              */
+/* ------------------------------------------------------------------ */
+
+.lp-hero {
+    --lp-green: #3f9a72;
+    --lp-green-bg: #eaf6ef;
+    --lp-green-border: #c3e3d0;
+    --lp-red: #d14a3f;
+    --lp-muted: #8a8a8a;
+    --lp-track: #efede7;
+
+    background: var(--paper-card);
+    padding: 5rem 2rem 6rem;
+    text-align: center;
+}
+
+.lp-hero-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Badge */
+.lp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.4rem;
+    background: var(--lp-green-bg);
+    border: 1px solid var(--lp-green-border);
+    border-radius: 999px;
+    color: #2f7a57;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 2.5rem;
+}
+
+.lp-badge-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lp-green);
+}
+
+/* Heading */
+.lp-title {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+}
+
+.lp-title-accent {
+    display: block;
+    color: var(--lp-green);
+}
+
+/* Subtitle */
+.lp-subtitle {
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* Buttons */
+.lp-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 4.5rem;
+}
+
+.lp-btn {
+    display: inline-block;
+    padding: 1.05rem 2.5rem;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lp-btn:hover {
+    background: var(--ink-soft);
+    transform: translateY(-1px);
+}
+
+/* Dashboard preview */
+.lp-preview {
+    background: #f7f6f3;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.5rem 1.75rem 1.75rem;
+    text-align: left;
+}
+
+.lp-dots {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.lp-dots span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.lp-dots span:nth-child(1) { background: #e59a95; }
+.lp-dots span:nth-child(2) { background: #f0c878; }
+.lp-dots span:nth-child(3) { background: #a8dcc4; }
+
+.lp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
+}
+
+.lp-stat,
+.lp-bars {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.lp-stat {
+    padding: 1.5rem 1.6rem;
+}
+
+.lp-stat-label {
+    font-size: 1.1rem;
+    color: var(--lp-muted);
+    margin-bottom: 0.35rem;
+}
+
+.lp-stat-value {
+    font-size: 2.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+}
+
+.lp-stat-note {
+    font-size: 1.1rem;
+    color: var(--lp-muted);
+}
+
+.lp-stat-note.is-up   { color: var(--lp-red); }
+.lp-stat-note.is-good { color: var(--lp-green); }
+
+.lp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 1.6rem;
+}
+
+.lp-bar-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.lp-bar-label {
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.lp-bar-track {
+    height: 14px;
+    background: var(--lp-track);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.lp-bar {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.lp-bar.is-food   { background: #e5a345; }
+.lp-bar.is-travel { background: #4a86d6; }
+.lp-bar.is-bills  { background: #7f73d1; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lp-hero { padding: 3.5rem 1.25rem 4rem; }
+    .lp-badge { font-size: 0.9rem; margin-bottom: 2rem; }
+    .lp-subtitle { font-size: 1.15rem; margin-bottom: 2.5rem; }
+    .lp-btn { font-size: 1.05rem; padding: 0.9rem 1.75rem; }
+    .lp-actions { margin-bottom: 3rem; }
+    .lp-stats { grid-template-columns: 1fr; }
+    .lp-stat-value { font-size: 1.75rem; }
+    .lp-bar-row { grid-template-columns: 56px 1fr; gap: 1rem; }
+    .lp-bar-label { font-size: 1rem; }
+}
